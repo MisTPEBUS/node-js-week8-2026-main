@@ -53,6 +53,16 @@ const Course = new EntitySchema({
       nullable: false,
     },
   },
+  checks: [
+    {
+      name: "CHK_COURSE_END_AFTER_START",
+      expression: `"end_at" > "start_at"`,
+    },
+    {
+      name: "CHK_COURSE_MAX_PARTICIPANTS_POSITIVE",
+      expression: `"max_participants" > 0`,
+    },
+  ],
 });
 
 module.exports = { Course };
