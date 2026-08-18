@@ -31,6 +31,72 @@ async function main() {
   //      courseRepo.save({ name: '...', user: 教練物件, skill: 技能物件 })
   // ======================================================================
 
+  const skillRepo = dataSource.getRepository('Skill')
+  const userRepo = dataSource.getRepository('User')
+  const courseRepo = dataSource.getRepository('Course')
+
+  const [weightTraining, yoga, spinning] = await skillRepo.save([
+    { name: '重訓' },
+    { name: '瑜珈' },
+    { name: '飛輪' },
+  ])
+
+  const [coach1, coach2] = await userRepo.save([
+    {
+      name: '海格教練',
+      email: 'coach1@livefit.tw',
+      role: 'COACH',
+    },
+    {
+      name: '小美教練',
+      email: 'coach2@livefit.tw',
+      role: 'COACH',
+    },
+  ])
+
+  // 以執行 seed 的當下為基準，安排未來數小時內的課程。
+  const seededAt = Date.now()
+  const hoursFromSeed = (hours) => new Date(seededAt + hours * 60 * 60 * 1000)
+
+  await courseRepo.save([
+    {
+      name: '肌力入門班',
+      description: '適合初學者的基礎肌力訓練',
+      start_at: hoursFromSeed(1),
+      end_at: hoursFromSeed(2),
+      max_participants: 12,
+      user: coach1,
+      skill: weightTraining,
+    },
+    {
+      name: '週末飛輪',
+      description: '週末高強度飛輪訓練',
+      start_at: hoursFromSeed(3),
+      end_at: hoursFromSeed(4),
+      max_participants: 20,
+      user: coach2,
+      skill: spinning,
+    },
+    {
+      name: '晨間瑜珈',
+      description: '晨間伸展與瑜珈訓練',
+      start_at: hoursFromSeed(5),
+      end_at: hoursFromSeed(6),
+      max_participants: 15,
+      user: coach2,
+      skill: yoga,
+    },
+    {
+      name: '核心特訓',
+      description: '核心肌群強化訓練',
+      start_at: hoursFromSeed(7),
+      end_at: hoursFromSeed(8),
+      max_participants: 10,
+      user: coach1,
+      skill: weightTraining,
+    },
+  ])
+
   console.log('🌱 seed 完成')
   await dataSource.destroy()
 }
