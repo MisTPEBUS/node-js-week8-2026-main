@@ -14,13 +14,13 @@ const Student = new EntitySchema({
       length: 50,
       nullable: false,
     },
-    relation: {
-      class: {
-        type: "many-to-one",
-        target: "Class",
-        joinColumn: { name: "class_id" },
-        nullable: false,
-      },
+  },
+  relations: {
+    class: {
+      type: "many-to-one",
+      target: "Class",
+      joinColumn: { name: "class_id" },
+      nullable: false,
     },
   },
 });
